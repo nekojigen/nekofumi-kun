@@ -16,6 +16,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
+        with:
+          globs: |
+            **/*.md
+            !**/.venv/**
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.14.0"
@@ -26,10 +32,6 @@ jobs:
         run: uv run --no-sync ruff check .
       - name: Check Python formatting
         run: uv run --no-sync ruff format --check .
-      - name: Lint Markdown
-        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
-        with:
-          globs: '**/*.md'
 
   test:
     name: test (${{ matrix.os }})
