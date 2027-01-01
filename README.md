@@ -34,7 +34,8 @@ required in the repository branch rules.
 
 Renovate proposes updates to Python dependencies, the uv lockfile, and GitHub
 Actions on pull requests. It also refreshes transitive dependencies in the lock
-file. Review and test these updates before merging them.
+file. Patch updates get separate pull requests that Renovate merges after all
+checks pass. Minor, major, and lockfile-only updates still need manual review.
 
 ## Direction
 
