@@ -11,7 +11,8 @@ strategy yet.
 
 ## Development setup
 
-Install [uv](https://docs.astral.sh/uv/) version 0.14.0, then run:
+Install [uv](https://docs.astral.sh/uv/) (see the pinned version in the
+[CI workflow](.github/workflows/python-checks.yml)), then run:
 
 ```sh
 uv sync --locked
@@ -30,6 +31,10 @@ Ubuntu ARM64 checks the architecture used by 64-bit Raspberry Pi OS, but is
 not a substitute for testing on Raspberry Pi hardware. Failed checks fail the
 workflow. Blocking merges also requires all three `test` matrix checks to be
 required in the repository branch rules.
+
+Renovate proposes updates to Python dependencies, the uv lockfile, and GitHub
+Actions on pull requests. It also refreshes transitive dependencies in the lock
+file. Review and test these updates before merging them.
 
 ## Direction
 
