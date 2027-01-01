@@ -5,9 +5,29 @@ integration is Alpaca; Interactive Brokers support may follow later.
 
 ## Status
 
-This repository is at the planning stage. It does not contain a trading bot,
-broker integration, or executable strategy yet. No installation or trading
-setup is available.
+This repository is at the planning stage. It contains Python dependency and
+test configuration, but no trading bot, broker integration, or executable
+strategy yet.
+
+## Development setup
+
+Install [uv](https://docs.astral.sh/uv/) version 0.14.0, then run:
+
+```sh
+uv sync --locked
+uv run --no-sync pytest -q
+```
+
+uv installs the Python version in `.python-version` if needed. The dependencies
+are pinned in `pyproject.toml` and resolved in `uv.lock`: `alpaca-py` for future
+broker/data access, `requests` for future HTTP data sources, and `pytest` for
+tests. The initial smoke test only checks that these libraries can be imported;
+it does not connect to a broker or place trades.
+
+The `test` GitHub Actions job checks Python syntax and runs pytest on pull
+requests to `main` and pushes to `main`. Failed checks block the workflow.
+Blocking merges also requires the `test` check to be required in the repository
+branch rules.
 
 ## Direction
 
