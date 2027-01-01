@@ -24,10 +24,12 @@ broker/data access, `requests` for future HTTP data sources, and `pytest` for
 tests. The initial smoke test only checks that these libraries can be imported;
 it does not connect to a broker or place trades.
 
-The `test` GitHub Actions job checks Python syntax and runs pytest on pull
-requests to `main` and pushes to `main`. Failed checks block the workflow.
-Blocking merges also requires the `test` check to be required in the repository
-branch rules.
+GitHub Actions checks Python syntax and runs pytest on Ubuntu x64, Ubuntu
+ARM64, and macOS ARM64 for pull requests to `main` and pushes to `main`.
+Ubuntu ARM64 checks the architecture used by 64-bit Raspberry Pi OS, but is
+not a substitute for testing on Raspberry Pi hardware. Failed checks fail the
+workflow. Blocking merges also requires all three `test` matrix checks to be
+required in the repository branch rules.
 
 ## Direction
 
